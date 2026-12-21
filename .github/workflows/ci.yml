@@ -1,0 +1,60 @@
+name: Glucosys Twin CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Python test suite
+        run: pytest -v
+
+      - name: Verify model quality gate
+        run: |
+          python -c "
+          import json
+          with open('models/metrics.json') as f:
+              m = json.load(f)
+          champs = [v for v in m.values() if v.get('is_champion')]
+          assert champs, 'No champion model marked in metrics.json'
+          assert champs[0]['roc_auc'] >= 0.75, f'ROC-AUC below gate: {champs[0]}'
+          print('Quality gate passed:', champs[0]['model_name'], 'ROC-AUC=', champs[0]['roc_auc'])
+          "
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build

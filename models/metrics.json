@@ -1,0 +1,198 @@
+{
+  "Naive Baseline": {
+    "model_name": "Naive Baseline",
+    "split_strategy": "patient_grouped",
+    "optimal_threshold": 0.12,
+    "precision": 0.3083,
+    "recall": 0.2591,
+    "f1_score": 0.2815,
+    "roc_auc": 0.601,
+    "pr_auc": 0.298,
+    "brier_score": 0.0989,
+    "ece": 0.0075,
+    "confusion_matrix": [
+      [
+        10827,
+        931
+      ],
+      [
+        1187,
+        415
+      ]
+    ],
+    "cohort_metrics": {
+      "No Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1168,
+        "precision": 0.244,
+        "recall": 0.2276,
+        "f1_score": 0.2355,
+        "roc_auc": 0.5804
+      },
+      "Pre-Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1089,
+        "precision": 0.3118,
+        "recall": 0.2818,
+        "f1_score": 0.296,
+        "roc_auc": 0.6175
+      },
+      "Type 2": {
+        "n_samples": 8016,
+        "spike_rate": 0.1246,
+        "precision": 0.3308,
+        "recall": 0.2623,
+        "f1_score": 0.2926,
+        "roc_auc": 0.6026
+      }
+    },
+    "is_champion": false
+  },
+  "Logistic Regression": {
+    "model_name": "Logistic Regression",
+    "split_strategy": "patient_grouped",
+    "optimal_threshold": 0.2,
+    "precision": 0.3086,
+    "recall": 0.5468,
+    "f1_score": 0.3945,
+    "roc_auc": 0.8112,
+    "pr_auc": 0.3647,
+    "brier_score": 0.0902,
+    "ece": 0.0174,
+    "confusion_matrix": [
+      [
+        9795,
+        1963
+      ],
+      [
+        726,
+        876
+      ]
+    ],
+    "cohort_metrics": {
+      "No Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1168,
+        "precision": 0.3599,
+        "recall": 0.5353,
+        "f1_score": 0.4304,
+        "roc_auc": 0.8491
+      },
+      "Pre-Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1089,
+        "precision": 0.2543,
+        "recall": 0.5567,
+        "f1_score": 0.3491,
+        "roc_auc": 0.8012
+      },
+      "Type 2": {
+        "n_samples": 8016,
+        "spike_rate": 0.1246,
+        "precision": 0.3147,
+        "recall": 0.5475,
+        "f1_score": 0.3997,
+        "roc_auc": 0.8046
+      }
+    },
+    "is_champion": false
+  },
+  "Random Forest": {
+    "model_name": "Random Forest",
+    "split_strategy": "patient_grouped",
+    "optimal_threshold": 0.19,
+    "precision": 0.3488,
+    "recall": 0.52,
+    "f1_score": 0.4175,
+    "roc_auc": 0.8298,
+    "pr_auc": 0.4286,
+    "brier_score": 0.086,
+    "ece": 0.0111,
+    "confusion_matrix": [
+      [
+        10203,
+        1555
+      ],
+      [
+        769,
+        833
+      ]
+    ],
+    "cohort_metrics": {
+      "No Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1168,
+        "precision": 0.3512,
+        "recall": 0.4615,
+        "f1_score": 0.3989,
+        "roc_auc": 0.8453
+      },
+      "Pre-Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1089,
+        "precision": 0.3027,
+        "recall": 0.4983,
+        "f1_score": 0.3766,
+        "roc_auc": 0.8237
+      },
+      "Type 2": {
+        "n_samples": 8016,
+        "spike_rate": 0.1246,
+        "precision": 0.3629,
+        "recall": 0.5445,
+        "f1_score": 0.4355,
+        "roc_auc": 0.8288
+      }
+    },
+    "is_champion": false
+  },
+  "XGBoost": {
+    "model_name": "XGBoost",
+    "split_strategy": "patient_grouped",
+    "optimal_threshold": 0.19,
+    "precision": 0.3336,
+    "recall": 0.5762,
+    "f1_score": 0.4225,
+    "roc_auc": 0.8327,
+    "pr_auc": 0.431,
+    "brier_score": 0.0854,
+    "ece": 0.0091,
+    "confusion_matrix": [
+      [
+        9914,
+        1844
+      ],
+      [
+        679,
+        923
+      ]
+    ],
+    "cohort_metrics": {
+      "No Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1168,
+        "precision": 0.3256,
+        "recall": 0.359,
+        "f1_score": 0.3415,
+        "roc_auc": 0.8314
+      },
+      "Pre-Diabetes": {
+        "n_samples": 2672,
+        "spike_rate": 0.1089,
+        "precision": 0.3091,
+        "recall": 0.6426,
+        "f1_score": 0.4174,
+        "roc_auc": 0.8303
+      },
+      "Type 2": {
+        "n_samples": 8016,
+        "spike_rate": 0.1246,
+        "precision": 0.3432,
+        "recall": 0.6246,
+        "f1_score": 0.443,
+        "roc_auc": 0.838
+      }
+    },
+    "is_champion": true
+  }
+}

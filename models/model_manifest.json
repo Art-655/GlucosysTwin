@@ -1,0 +1,331 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-11-26T17:23:57.219247+00:00",
+  "git_commit": "unknown",
+  "dataset_sha256": "6b6570678b75a9ad183b5a3986da9767e29a7b70ad4dc41697bae9d565ba8d38",
+  "feature_schema_version": "v2_phase2",
+  "n_features": 45,
+  "feature_cols": [
+    "glucose",
+    "heart_rate",
+    "hrv",
+    "steps",
+    "sleep_hours",
+    "meal_carbs",
+    "glucose_trend_15m",
+    "glucose_trend_30m",
+    "glucose_trend_60m",
+    "glucose_mean_1h",
+    "glucose_mean_2h",
+    "glucose_mean_4h",
+    "glucose_std_2h",
+    "glucose_std_4h",
+    "glucose_min_2h",
+    "glucose_max_2h",
+    "heart_rate_mean_1h",
+    "heart_rate_trend_30m",
+    "hrv_mean_1h",
+    "hrv_change_1h",
+    "minutes_since_last_cgm",
+    "cgm_missing_rate_2h",
+    "unlogged_meal_suspected",
+    "recent_steps_1h",
+    "recent_steps_2h",
+    "sleep_deficit",
+    "meal_carbs_last_30m",
+    "meal_carbs_last_1h",
+    "meal_carbs_last_2h",
+    "time_since_last_meal",
+    "age",
+    "bmi",
+    "hba1c",
+    "hypertension",
+    "diabetes_duration_years",
+    "family_risk_score",
+    "sex_M",
+    "diabetes_status_Pre-Diabetes",
+    "diabetes_status_Type 1",
+    "diabetes_status_Type 2",
+    "cholesterol_High",
+    "medication_Metformin",
+    "medication_Metformin+DPP4",
+    "medication_Insulin",
+    "medication_Insulin+Metformin"
+  ],
+  "champion_model": "XGBoost",
+  "split_strategy": "patient_grouped",
+  "calibration_method": "isotonic",
+  "optimal_threshold": 0.19,
+  "training_stats": {
+    "glucose": {
+      "mean": 147.5539,
+      "std": 42.8325,
+      "min": 58.7,
+      "max": 380.0
+    },
+    "heart_rate": {
+      "mean": 74.3933,
+      "std": 12.2904,
+      "min": 47.3,
+      "max": 141.5
+    },
+    "hrv": {
+      "mean": 41.479,
+      "std": 8.4982,
+      "min": 12.0,
+      "max": 70.8
+    },
+    "steps": {
+      "mean": 175.8696,
+      "std": 289.5777,
+      "min": 0.0,
+      "max": 2498.0
+    },
+    "sleep_hours": {
+      "mean": 6.949,
+      "std": 0.9582,
+      "min": 4.0,
+      "max": 9.5
+    },
+    "meal_carbs": {
+      "mean": 2.9588,
+      "std": 13.6548,
+      "min": 0.0,
+      "max": 110.0
+    },
+    "glucose_trend_15m": {
+      "mean": 0.0582,
+      "std": 5.9436,
+      "min": -18.4,
+      "max": 50.2
+    },
+    "glucose_trend_30m": {
+      "mean": 0.0593,
+      "std": 5.4872,
+      "min": -16.95,
+      "max": 42.75
+    },
+    "glucose_trend_60m": {
+      "mean": 0.0613,
+      "std": 4.9854,
+      "min": -13.425,
+      "max": 40.15
+    },
+    "glucose_mean_1h": {
+      "mean": 147.4644,
+      "std": 42.3712,
+      "min": 59.8,
+      "max": 380.0
+    },
+    "glucose_mean_2h": {
+      "mean": 147.3372,
+      "std": 41.2879,
+      "min": 65.025,
+      "max": 374.05
+    },
+    "glucose_mean_4h": {
+      "mean": 147.1201,
+      "std": 38.7078,
+      "min": 69.2312,
+      "max": 345.825
+    },
+    "glucose_std_2h": {
+      "mean": 8.6712,
+      "std": 8.1214,
+      "min": 0.0,
+      "max": 83.5338
+    },
+    "glucose_std_4h": {
+      "mean": 14.7724,
+      "std": 11.3629,
+      "min": 0.0,
+      "max": 96.663
+    },
+    "glucose_min_2h": {
+      "mean": 135.1644,
+      "std": 36.2161,
+      "min": 58.7,
+      "max": 360.6
+    },
+    "glucose_max_2h": {
+      "mean": 158.9698,
+      "std": 46.3861,
+      "min": 70.1,
+      "max": 380.0
+    },
+    "heart_rate_mean_1h": {
+      "mean": 74.3668,
+      "std": 10.5572,
+      "min": 50.725,
+      "max": 118.925
+    },
+    "heart_rate_trend_30m": {
+      "mean": 0.0366,
+      "std": 10.4253,
+      "min": -64.7,
+      "max": 65.1
+    },
+    "hrv_mean_1h": {
+      "mean": 41.4883,
+      "std": 7.6874,
+      "min": 15.475,
+      "max": 66.475
+    },
+    "hrv_change_1h": {
+      "mean": -0.0255,
+      "std": 6.2291,
+      "min": -33.8,
+      "max": 32.0
+    },
+    "minutes_since_last_cgm": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "cgm_missing_rate_2h": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "unlogged_meal_suspected": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "recent_steps_1h": {
+      "mean": 702.3015,
+      "std": 716.8895,
+      "min": 0.0,
+      "max": 8294.0
+    },
+    "recent_steps_2h": {
+      "mean": 1401.7359,
+      "std": 1188.9522,
+      "min": 0.0,
+      "max": 10596.0
+    },
+    "sleep_deficit": {
+      "mean": 1.121,
+      "std": 0.8409,
+      "min": 0.0,
+      "max": 4.0
+    },
+    "meal_carbs_last_30m": {
+      "mean": 5.9176,
+      "std": 18.852,
+      "min": 0.0,
+      "max": 110.0
+    },
+    "meal_carbs_last_1h": {
+      "mean": 11.8306,
+      "std": 28.5774,
+      "min": 0.0,
+      "max": 220.0
+    },
+    "meal_carbs_last_2h": {
+      "mean": 23.6564,
+      "std": 41.7598,
+      "min": 0.0,
+      "max": 330.0
+    },
+    "time_since_last_meal": {
+      "mean": 153.0325,
+      "std": 88.7619,
+      "min": 0.0,
+      "max": 240.0
+    },
+    "age": {
+      "mean": 47.5312,
+      "std": 14.344,
+      "min": 23.0,
+      "max": 73.0
+    },
+    "bmi": {
+      "mean": 28.5938,
+      "std": 4.29,
+      "min": 18.5,
+      "max": 36.0
+    },
+    "hba1c": {
+      "mean": 6.1812,
+      "std": 0.6237,
+      "min": 5.0,
+      "max": 7.8
+    },
+    "hypertension": {
+      "mean": 0.4062,
+      "std": 0.4911,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "diabetes_duration_years": {
+      "mean": 4.1281,
+      "std": 5.2627,
+      "min": 0.0,
+      "max": 19.3
+    },
+    "family_risk_score": {
+      "mean": 0.525,
+      "std": 0.2559,
+      "min": 0.11,
+      "max": 0.89
+    },
+    "sex_M": {
+      "mean": 0.4688,
+      "std": 0.499,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "diabetes_status_Pre-Diabetes": {
+      "mean": 0.5625,
+      "std": 0.4961,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "diabetes_status_Type 1": {
+      "mean": 0.125,
+      "std": 0.3307,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "diabetes_status_Type 2": {
+      "mean": 0.1562,
+      "std": 0.3631,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "cholesterol_High": {
+      "mean": 0.5,
+      "std": 0.5,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "medication_Metformin": {
+      "mean": 0.2188,
+      "std": 0.4134,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "medication_Metformin+DPP4": {
+      "mean": 0.0938,
+      "std": 0.2915,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "medication_Insulin": {
+      "mean": 0.1562,
+      "std": 0.3631,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "medication_Insulin+Metformin": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  }
+}
