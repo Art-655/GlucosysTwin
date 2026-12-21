@@ -1,9 +1,20 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell, CartesianGrid } from 'recharts';
 import { CHART_COLORS, AXIS_TICK_STYLE } from './chartTheme';
 
 export default function SHAPExplainer({ explanation }) {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 640 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   if (!explanation) return null;
 
   const topFeatures = explanation.top_features || [];
@@ -26,12 +37,24 @@ export default function SHAPExplainer({ explanation }) {
           Local feature attribution showing how each variable shifts predicted 2-hour spike probability.
         </p>
 
-        <div style={{ width: '100%', height: 320 }}>
+        <div style={{ width: '100%', height: isMobile ? 280 : 320 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart layout="vertical" data={chartData} margin={{ top: 8, right: 24, left: 120, bottom: 0 }}>
+            <BarChart
+              layout="vertical"
+              data={chartData}
+              margin={{ top: 8, right: isMobile ? 12 : 24, left: 4, bottom: 0 }}
+            >
               <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" horizontal={false} />
               <XAxis type="number" stroke={CHART_COLORS.grid} tick={AXIS_TICK_STYLE} tickLine={false} />
-              <YAxis type="category" dataKey="name" stroke={CHART_COLORS.grid} tick={{ ...AXIS_TICK_STYLE, fill: '#172B40' }} width={120} tickLine={false} />
+              <YAxis
+                type="category"
+                dataKey="name"
+                stroke={CHART_COLORS.grid}
+                tick={{ ...AXIS_TICK_STYLE, fill: '#172B40', fontSize: isMobile ? 10 : 11 }}
+                width={isMobile ? 96 : 145}
+                tickFormatter={(val) => (isMobile && String(val).length > 14 ? `${String(val).slice(0, 13)}…` : val)}
+                tickLine={false}
+              />
               <Tooltip
                 contentStyle={{
                   background: '#FFFFFF',
