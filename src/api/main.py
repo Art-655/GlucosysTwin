@@ -26,6 +26,8 @@ from src.utils.logger import get_logger
 from src.models.predict import GlucoseSpikePredictor
 from src.explainability.explainer import GlucoExplainer
 from src.twin.digital_twin import DigitalTwin
+from src.twin.recommender import record_intervention_feedback
+from src.ai.copilot import answer_twin_question, parse_meal_and_activity, summarize_patient_timeline
 
 logger = get_logger("API")
 
@@ -178,6 +180,22 @@ class SimulationRequest(BaseModel):
 class DriftCheckRequest(BaseModel):
     features: Dict[str, float]
     z_threshold: float = 3.0
+
+
+class AIAskRequest(BaseModel):
+    patient_id: str
+    stream_index: Optional[int] = None
+    question: str
+
+
+class AIParseEventRequest(BaseModel):
+    text: str
+
+
+class InterventionFeedbackRequest(BaseModel):
+    rec_id: str
+    accepted: bool
+    stream_index: Optional[int] = None
 
 
 def _build_twin_for_patient(patient_id: str, stream_index: Optional[int] = None) -> DigitalTwin:
@@ -369,6 +387,44 @@ def check_feature_drift(req: DriftCheckRequest):
         "z_threshold": req.z_threshold,
         "drifted_features": drifted_features,
     }
+
+
+@app.post("/api/ai/ask")
+def ask_ai_copilot(req: AIAskRequest):
+    twin = _build_twin_for_patient(req.patient_id, req.stream_index)
+    twin_context = {
+        "current_state": twin.get_current_state(),
+        "prediction": twin.predict(),
+        "explanation": twin.explain_prediction(),
+        "recommendations": twin.recommend_interventions(),
+        "trajectory": twin.forecast_trajectory(),
+    }
+    return clean_for_json(answer_twin_question(req.question, twin_context))
+
+
+@app.post("/api/ai/parse-event")
+def parse_ai_event(req: AIParseEventRequest):
+    return clean_for_json(parse_meal_and_activity(req.text))
+
+
+@app.get("/api/patients/{patient_id}/timeline-summary")
+def get_patient_timeline_summary(patient_id: str, stream_index: Optional[int] = Query(None)):
+    p_df = WEARABLES_BY_ID.get(patient_id)
+    if p_df is None or p_df.empty:
+        raise HTTPException(status_code=404, detail="Wearable data not found")
+    if stream_index is not None and stream_index > 0:
+        p_df = p_df.iloc[:stream_index]
+    return clean_for_json(summarize_patient_timeline(patient_id, p_df))
+
+
+@app.post("/api/patients/{patient_id}/recommendations/feedback")
+def submit_intervention_feedback(patient_id: str, req: InterventionFeedbackRequest):
+    multipliers = record_intervention_feedback(patient_id, req.rec_id, req.accepted)
+    twin = _build_twin_for_patient(patient_id, req.stream_index)
+    return clean_for_json({
+        "multipliers": multipliers,
+        "recommendations": twin.recommend_interventions(),
+    })
 
 
 if __name__ == "__main__":

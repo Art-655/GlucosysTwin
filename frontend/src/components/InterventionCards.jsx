@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck, Clock, Zap, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Clock, Zap, CheckCircle2, ThumbsUp, ThumbsDown } from 'lucide-react';
 
-export default function InterventionCards({ recommendations, onSelectIntervention }) {
+export default function InterventionCards({ recommendations, onSelectIntervention, onFeedback }) {
   if (!recommendations || recommendations.length === 0) return null;
 
   const isMaintenanceOnly =
@@ -151,14 +151,40 @@ export default function InterventionCards({ recommendations, onSelectInterventio
                 </div>
               </div>
 
-              {onSelectIntervention && (
-                <button
-                  className={index === 0 ? 'btn-primary' : 'btn-secondary'}
-                  onClick={() => onSelectIntervention(rec.prescribed_modifications)}
-                  style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.82rem' }}
-                >
-                  <Zap size={14} /> Test in What-If Simulator
-                </button>
+              {(onSelectIntervention || onFeedback) && (
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  {onSelectIntervention && (
+                    <button
+                      className={index === 0 ? 'btn-primary' : 'btn-secondary'}
+                      onClick={() => onSelectIntervention(rec.prescribed_modifications)}
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.82rem' }}
+                    >
+                      <Zap size={14} /> Test in Simulator
+                    </button>
+                  )}
+                  {onFeedback && (
+                    <>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        title="Accept & prioritize similar"
+                        onClick={() => onFeedback(rec.id, true)}
+                        style={{ padding: '8px 10px', display: 'inline-flex', alignItems: 'center', color: '#16a34a' }}
+                      >
+                        <ThumbsUp size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        title="Skip & deprioritize"
+                        onClick={() => onFeedback(rec.id, false)}
+                        style={{ padding: '8px 10px', display: 'inline-flex', alignItems: 'center', color: '#64748B' }}
+                      >
+                        <ThumbsDown size={14} />
+                      </button>
+                    </>
+                  )}
+                </div>
               )}
             </div>
           );

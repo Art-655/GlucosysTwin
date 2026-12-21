@@ -12,6 +12,8 @@ export default function WhatIfSimulator({ currentVitals, onRunSimulation, preset
   const [simResult, setSimResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [appliedPresetNotice, setAppliedPresetNotice] = useState(false);
+  const [nlText, setNlText] = useState('');
+  const [nlNote, setNlNote] = useState('');
 
   useEffect(() => {
     if (presetModifications && Object.keys(presetModifications).length > 0) {
@@ -66,6 +68,40 @@ export default function WhatIfSimulator({ currentVitals, onRunSimulation, preset
     }
   };
 
+  const handleParseNaturalLanguage = async (e) => {
+    e.preventDefault();
+    if (!nlText.trim()) return;
+    setLoading(true);
+    try {
+      const parseRes = await fetch('http://localhost:8000/api/ai/parse-event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: nlText }),
+      });
+      if (parseRes.ok) {
+        const parsed = await parseRes.json();
+        const nextCarbs = parsed.modifications?.meal_carbs ?? carbs;
+        const nextSteps = parsed.modifications?.steps ?? steps;
+        setCarbs(nextCarbs);
+        setSteps(nextSteps);
+        setNlNote(parsed.assumptions || '');
+        const sim = await onRunSimulation({
+          glucose: parseFloat(glucose),
+          meal_carbs: parseFloat(nextCarbs),
+          sleep_hours: parseFloat(sleep),
+          steps: parseInt(nextSteps, 10),
+          heart_rate: parseFloat(hr),
+          hrv: parseFloat(hrv),
+        });
+        setSimResult(sim);
+      }
+    } catch (err) {
+      console.error('Natural-language parse error:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       <div className="glass-panel">
@@ -95,6 +131,29 @@ export default function WhatIfSimulator({ currentVitals, onRunSimulation, preset
       </div>
 
       <div className="glass-panel">
+        <form onSubmit={handleParseNaturalLanguage} style={{ marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid var(--border-subtle)' }}>
+          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+            Describe a meal or activity (AI Event Parser)
+          </label>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              value={nlText}
+              onChange={(e) => setNlText(e.target.value)}
+              placeholder="e.g., 2 rotis with dal and a 15 min brisk walk"
+              style={{ flex: 1, minWidth: '220px' }}
+            />
+            <button type="submit" className="btn-secondary" disabled={loading || !nlText.trim()}>
+              Parse &amp; Simulate
+            </button>
+          </div>
+          {nlNote && (
+            <div style={{ fontSize: '0.78rem', color: 'var(--accent-primary)', marginTop: '6px', fontWeight: 500 }}>
+              {nlNote}
+            </div>
+          )}
+        </form>
+
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>
           <div>
             <h4 style={{ color: 'var(--text-main)', fontSize: '0.88rem', fontWeight: 700, marginBottom: '14px' }}>Glycemic &amp; Diet</h4>

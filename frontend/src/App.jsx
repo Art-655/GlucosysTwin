@@ -6,6 +6,7 @@ import TwinDashboard from './components/TwinDashboard';
 const TimeSeriesCharts = lazy(() => import('./components/TimeSeriesCharts'));
 const PredictionView = lazy(() => import('./components/PredictionView'));
 const SHAPExplainer = lazy(() => import('./components/SHAPExplainer'));
+const AICopilotPanel = lazy(() => import('./components/AICopilotPanel'));
 const WhatIfSimulator = lazy(() => import('./components/WhatIfSimulator'));
 const PatientTimeline = lazy(() => import('./components/PatientTimeline'));
 const ModelBenchmarks = lazy(() => import('./components/ModelBenchmarks'));
@@ -170,6 +171,23 @@ export default function App() {
     setActiveTab('whatif');
   };
 
+  const handleInterventionFeedback = async (recId, accepted) => {
+    if (!selectedPatientId) return;
+    try {
+      const res = await fetch(`${API_BASE}/patients/${selectedPatientId}/recommendations/feedback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rec_id: recId, accepted, stream_index: streamIndex }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setTwinData((prev) => (prev ? { ...prev, recommendations: data.recommendations } : prev));
+      }
+    } catch (err) {
+      console.error('Feedback error:', err);
+    }
+  };
+
   const totalReadings = patients.find((p) => p.patient_id === selectedPatientId)?.total_sensor_readings || 1344;
 
   if (loading) {
@@ -264,6 +282,12 @@ export default function App() {
                 prediction={twinData?.prediction}
                 recommendations={twinData?.recommendations}
                 onSelectIntervention={handleSelectIntervention}
+                onFeedback={handleInterventionFeedback}
+              />
+              <AICopilotPanel
+                patientId={selectedPatientId}
+                streamIndex={streamIndex}
+                apiBase={API_BASE}
               />
               <SHAPExplainer explanation={twinData?.explanation} />
             </div>
@@ -279,7 +303,14 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'timeline' && <PatientTimeline wearables={wearables} />}
+          {activeTab === 'timeline' && (
+            <PatientTimeline
+              wearables={wearables}
+              patientId={selectedPatientId}
+              streamIndex={streamIndex}
+              apiBase={API_BASE}
+            />
+          )}
 
           {activeTab === 'benchmarks' && (
             <ModelBenchmarks metrics={metrics} manifest={manifest} driftStatus={driftStatus} />

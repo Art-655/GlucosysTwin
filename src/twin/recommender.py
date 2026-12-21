@@ -5,8 +5,26 @@ Computes personalized, clinically bounded counterfactual micro-interventions
 to reduce 2-hour glucose spike risks into the safe zone (< 30%).
 """
 
-from typing import List, Dict, Any, Optional
-import copy
+from typing import List, Dict, Any
+
+# Adaptive feedback multipliers keyed by (patient_id, rec_id)
+_FEEDBACK_MULTIPLIERS: Dict[str, Dict[str, float]] = {}
+
+
+def record_intervention_feedback(patient_id: str, rec_id: str, accepted: bool) -> Dict[str, float]:
+    """
+    Updates adaptive feasibility multiplier for a patient's intervention choice.
+    Accepted actions are boosted (up to 1.35x); skipped actions decay (down to 0.50x).
+    """
+    patient_weights = _FEEDBACK_MULTIPLIERS.setdefault(patient_id, {})
+    current = patient_weights.get(rec_id, 1.0)
+    updated = min(1.35, current * 1.15) if accepted else max(0.50, current * 0.75)
+    patient_weights[rec_id] = round(updated, 3)
+    return dict(patient_weights)
+
+
+def get_feedback_multipliers(patient_id: str) -> Dict[str, float]:
+    return dict(_FEEDBACK_MULTIPLIERS.get(patient_id, {}))
 
 
 class MicroInterventionRecommender:
@@ -186,7 +204,8 @@ class MicroInterventionRecommender:
                 "feasibility_weight": 0.8,
             })
 
-        # Evaluate all candidates via in-silico twin simulation
+        # Evaluate all candidates via in-silico twin simulation + adaptive feedback weights
+        patient_multipliers = get_feedback_multipliers(self.patient_id)
         evaluated_recommendations = []
         for plan in candidate_plans:
             sim_res = self.twin.simulate(plan["modifications"])
@@ -194,8 +213,9 @@ class MicroInterventionRecommender:
             current_risk_pct = float(sim_res["current_risk"])
             risk_reduction_pp = round(simulated_risk_pct - current_risk_pct, 1)
 
-            # Prioritize candidates that actually lower or stabilize risk
-            impact_score = (-risk_reduction_pp) * plan["feasibility_weight"]
+            # Prioritize candidates that lower risk, adapted by user feedback
+            adaptive_mult = patient_multipliers.get(plan["id"], 1.0)
+            impact_score = (-risk_reduction_pp) * plan["feasibility_weight"] * adaptive_mult
 
             evaluated_recommendations.append({
                 "id": plan["id"],

@@ -2,7 +2,7 @@ import React from 'react';
 import { Target, Clock } from 'lucide-react';
 import InterventionCards from './InterventionCards';
 
-export default function PredictionView({ prediction, recommendations, onSelectIntervention }) {
+export default function PredictionView({ prediction, recommendations, onSelectIntervention, onFeedback }) {
   if (!prediction) return null;
 
   const riskPct = prediction.risk_percentage || 0;
@@ -103,6 +103,7 @@ export default function PredictionView({ prediction, recommendations, onSelectIn
         <InterventionCards
           recommendations={recommendations}
           onSelectIntervention={onSelectIntervention}
+          onFeedback={onFeedback}
         />
       )}
     </div>
