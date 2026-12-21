@@ -13,7 +13,7 @@ const ModelBenchmarks = lazy(() => import('./components/ModelBenchmarks'));
 
 import { Activity, TrendingUp, Target, FlaskConical, Clock, Cpu } from 'lucide-react';
 
-const API_BASE = 'http://localhost:8000/api';
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000/api';
 
 export default function App() {
   const [patients, setPatients] = useState([]);
@@ -300,6 +300,7 @@ export default function App() {
               currentVitals={twinData?.current_state?.current_vitals || {}}
               onRunSimulation={handleRunSimulation}
               presetModifications={simulatorPreset}
+              apiBase={API_BASE}
             />
           )}
 

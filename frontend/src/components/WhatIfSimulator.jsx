@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FlaskConical, Zap, AlertTriangle, CheckCircle2 } from 'lucide-react';
 
-export default function WhatIfSimulator({ currentVitals, onRunSimulation, presetModifications }) {
+export default function WhatIfSimulator({ currentVitals, onRunSimulation, presetModifications, apiBase }) {
   const [glucose, setGlucose] = useState(currentVitals.glucose || 120);
   const [carbs, setCarbs] = useState(currentVitals.meal_carbs || 0);
   const [sleep, setSleep] = useState(currentVitals.sleep_hours || 7);
@@ -72,8 +72,9 @@ export default function WhatIfSimulator({ currentVitals, onRunSimulation, preset
     e.preventDefault();
     if (!nlText.trim()) return;
     setLoading(true);
+    const base = apiBase || import.meta.env.VITE_API_BASE || 'http://localhost:8000/api';
     try {
-      const parseRes = await fetch('http://localhost:8000/api/ai/parse-event', {
+      const parseRes = await fetch(`${base}/ai/parse-event`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: nlText }),
